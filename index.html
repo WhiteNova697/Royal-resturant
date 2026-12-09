@@ -1,0 +1,667 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ROYAL | Luxury Restaurant</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #101010;
+  color: #fff;
+  font-family: Georgia, serif;
+}
+
+:root {
+  --gold: #d8b66a;
+  --black: #101010;
+  --card: #1c1c1c;
+}
+
+header {
+  background: #080808;
+  border-bottom: 1px solid #554426;
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: var(--gold);
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+nav {
+  display: flex;
+  gap: 17px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  min-height: 570px;
+  background:
+  linear-gradient(#0009,#000b),
+  url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1400");
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.hero h1 {
+  color: var(--gold);
+  font-size: clamp(38px, 8vw, 65px);
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #eee;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #111;
+  padding: 14px 27px;
+  text-decoration: none;
+  border: none;
+  border-radius: 3px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+section {
+  padding: 75px 7%;
+  text-align: center;
+}
+
+.section-title {
+  color: var(--gold);
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  color: #aaa;
+  margin-bottom: 35px;
+  line-height: 1.7;
+}
+
+.menu-container,
+.gallery-container,
+.review-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 24px;
+}
+
+.menu-card {
+  background: var(--card);
+  border: 1px solid #554426;
+  padding-bottom: 22px;
+  transition: .3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+}
+
+.menu-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.menu-card h3 {
+  color: var(--gold);
+  margin: 18px 0 10px;
+}
+
+.menu-card p {
+  color: #aaa;
+}
+
+.price {
+  display: block;
+  color: var(--gold);
+  font-size: 22px;
+  margin: 12px;
+}
+
+.order-btn {
+  margin-top: 8px;
+}
+
+.about {
+  background: #191919;
+}
+
+.about p {
+  color: #bbb;
+  max-width: 700px;
+  margin: auto;
+  line-height: 2;
+}
+
+.gallery-container img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border: 1px solid #554426;
+}
+
+.review-card {
+  background: var(--card);
+  border: 1px solid #554426;
+  padding: 25px;
+  border-radius: 5px;
+}
+
+.stars {
+  color: var(--gold);
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.review-card p {
+  color: #bbb;
+  line-height: 1.7;
+}
+
+.review-card h3 {
+  color: var(--gold);
+  margin-top: 15px;
+}
+
+.reservation {
+  background: #191919;
+}
+
+.booking-form {
+  max-width: 500px;
+  margin: auto;
+  display: grid;
+  gap: 15px;
+}
+
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  padding: 15px;
+  background: #101010;
+  border: 1px solid #806b40;
+  color: white;
+  border-radius: 4px;
+  font-size: 15px;
+}
+
+.booking-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.booking-form button {
+  width: 100%;
+}
+
+.hours {
+  background: #101010;
+}
+
+.hours p {
+  color: #bbb;
+  margin: 15px;
+  font-size: 17px;
+}
+
+.contact p {
+  color: #bbb;
+  margin: 14px;
+}
+
+footer {
+  background: #080808;
+  border-top: 1px solid #554426;
+  padding: 30px;
+  text-align: center;
+  color: #aaa;
+  line-height: 2;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero {
+    min-height: 460px;
+  }
+
+  section {
+    padding: 55px 6%;
+  }
+
+  .section-title {
+    font-size: 30px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ROYAL</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#booking">Booking</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+  <h1>ROYAL RESTAURANT</h1>
+
+  <p>
+    Experience Luxury Dining<br>
+    Taste The Art Of Fine Food
+  </p>
+
+  <a href="#menu" class="btn">
+    EXPLORE MENU
+  </a>
+
+</div>
+
+<!-- MENU -->
+
+<section id="menu">
+
+  <h2 class="section-title">Our Special Menu</h2>
+
+  <p class="subtitle">
+    Discover Our Chef's Special Dishes
+  </p>
+
+  <div class="menu-container">
+
+    <div class="menu-card">
+      <img
+      src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500"
+      alt="Pizza">
+
+      <h3>Royal Pizza</h3>
+      <p>Fresh and delicious pizza</p>
+      <span class="price">₹299</span>
+
+      <button class="btn order-btn"
+      onclick="orderFood('Royal Pizza',299)">
+      Order Now
+      </button>
+    </div>
+
+    <div class="menu-card">
+      <img
+      src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500"
+      alt="Burger">
+
+      <h3>Classic Burger</h3>
+      <p>Premium cheese burger</p>
+      <span class="price">₹199</span>
+
+      <button class="btn order-btn"
+      onclick="orderFood('Classic Burger',199)">
+      Order Now
+      </button>
+    </div>
+
+    <div class="menu-card">
+      <img
+      src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=500"
+      alt="Pasta">
+
+      <h3>Italian Pasta</h3>
+      <p>Authentic Italian taste</p>
+      <span class="price">₹249</span>
+
+      <button class="btn order-btn"
+      onclick="orderFood('Italian Pasta',249)">
+      Order Now
+      </button>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+  <h2 class="section-title">Our Story</h2>
+
+  <p>
+    Welcome to Royal Restaurant.
+
+    We believe that great food creates
+    unforgettable memories. Our chefs
+    prepare every dish with passion,
+    quality ingredients and love.
+
+    Enjoy a luxurious dining experience
+    with us.
+  </p>
+
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery">
+
+  <h2 class="section-title">Food Gallery</h2>
+
+  <p class="subtitle">
+    A Glimpse Of Our Delicious Creations
+  </p>
+
+  <div class="gallery-container">
+
+    <img
+    src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600"
+    alt="Fresh food">
+
+    <img
+    src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600"
+    alt="Restaurant dish">
+
+    <img
+    src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600"
+    alt="Healthy food">
+
+  </div>
+
+</section>
+
+<!-- REVIEWS -->
+
+<section>
+
+  <h2 class="section-title">Customer Reviews</h2>
+
+  <p class="subtitle">
+    What People Say About Us
+  </p>
+
+  <div class="review-container">
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>
+        "Amazing food and beautiful atmosphere.
+        A wonderful dining experience!"
+      </p>
+      <h3>Demo Customer 1</h3>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>
+        "The food quality was excellent.
+        Highly recommended!"
+      </p>
+      <h3>Demo Customer 2</h3>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p>
+        "Great service and delicious food.
+        Will definitely visit again!"
+      </p>
+      <h3>Demo Customer 3</h3>
+    </div>
+
+  </div>
+
+  <p style="color:#888;margin-top:20px;font-size:12px;">
+    Sample reviews for demonstration only.
+  </p>
+
+</section>
+
+<!-- RESERVATION -->
+
+<section class="reservation" id="booking">
+
+  <h2 class="section-title">Book Your Table</h2>
+
+  <p class="subtitle">
+    Reserve Your Special Dining Experience
+  </p>
+
+  <form class="booking-form" id="bookingForm">
+
+    <input
+    type="text"
+    id="customerName"
+    placeholder="Your Full Name"
+    required>
+
+    <input
+    type="tel"
+    id="customerPhone"
+    placeholder="Your Phone Number"
+    required>
+
+    <input
+    type="date"
+    id="bookingDate"
+    required>
+
+    <select id="bookingTime" required>
+      <option value="">Select Time</option>
+      <option>12:00 PM</option>
+      <option>1:00 PM</option>
+      <option>2:00 PM</option>
+      <option>6:00 PM</option>
+      <option>7:00 PM</option>
+      <option>8:00 PM</option>
+      <option>9:00 PM</option>
+    </select>
+
+    <select id="guests" required>
+      <option value="">Number of Guests</option>
+      <option>1 Person</option>
+      <option>2 People</option>
+      <option>3 People</option>
+      <option>4 People</option>
+      <option>5 People</option>
+      <option>6 People</option>
+    </select>
+
+    <textarea
+    id="specialRequest"
+    placeholder="Special Request (Optional)"></textarea>
+
+    <button type="submit" class="btn">
+      RESERVE NOW
+    </button>
+
+  </form>
+
+</section>
+
+<!-- OPENING HOURS -->
+
+<section class="hours">
+
+  <h2 class="section-title">Opening Hours</h2>
+
+  <p>Monday - Friday: 11 AM - 10 PM</p>
+
+  <p>Saturday - Sunday: 12 PM - 11 PM</p>
+
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+  <h2 class="section-title">Visit Us</h2>
+
+  <p>Experience The Royal Taste.</p>
+
+  <p>📍 Your City, Your Address</p>
+
+  <p>📞 +91 XXXXXXXXXX</p>
+
+  <a href="#" class="btn" onclick="contactUs(event)">
+    CONTACT ON WHATSAPP
+  </a>
+
+</section>
+
+<footer>
+
+  <p>© 2026 <span>ROYAL RESTAURANT</span></p>
+
+  <p>Designed with ❤️</p>
+
+</footer>
+
+<script>
+
+// Replace this with the restaurant's
+// real WhatsApp number, including country code.
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+function openWhatsApp(message) {
+
+  if (!/^91[0-9]{10}$/.test(WHATSAPP_NUMBER)) {
+    alert("Please add the real WhatsApp number first.");
+    return;
+  }
+
+  const url =
+    "https://wa.me/" + WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+
+// FOOD ORDER
+
+function orderFood(name, price) {
+
+  const message =
+    "Hello! I want to order " + name +
+    ". Price: Rs. " + price;
+
+  openWhatsApp(message);
+}
+
+// TABLE RESERVATION
+
+document.getElementById("bookingForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const name =
+    document.getElementById("customerName").value;
+
+  const phone =
+    document.getElementById("customerPhone").value;
+
+  const date =
+    document.getElementById("bookingDate").value;
+
+  const time =
+    document.getElementById("bookingTime").value;
+
+  const guests =
+    document.getElementById("guests").value;
+
+  const request =
+    document.getElementById("specialRequest").value;
+
+  const message =
+    "Hello! I want to reserve a table." +
+    "\nName: " + name +
+    "\nPhone: " + phone +
+    "\nDate: " + date +
+    "\nTime: " + time +
+    "\nGuests: " + guests +
+    "\nSpecial Request: " + request;
+
+  openWhatsApp(message);
+
+});
+
+// CONTACT
+
+function contactUs(event) {
+  event.preventDefault();
+  openWhatsApp("Hello! I would like to know more about your restaurant.");
+}
+
+</script>
+
+</body>
+</html>
